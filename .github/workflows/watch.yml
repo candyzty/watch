@@ -1,8 +1,9 @@
 name: SME API Watch
 
 on:
+  # GitHub 自带 cron 常不准点/会漏跑，仅作备用。
+  # 主触发请用外部 cron 调 workflow_dispatch（见 README）。
   schedule:
-    # 每 30 分钟（UTC）。实际触发可能有数分钟延迟。
     - cron: "*/30 * * * *"
   workflow_dispatch:
 
