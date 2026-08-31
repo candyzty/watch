@@ -39,6 +39,7 @@ jobs:
 
       - name: Run watcher
         env:
+          # 可选：Secrets 有值则覆盖 config.json；否则直接用仓库内 config.json
           SESSION: ${{ secrets.SESSION }}
           CSS_SESSION_ID: ${{ secrets.CSS_SESSION_ID }}
           ROUTE: ${{ secrets.ROUTE }}
@@ -46,11 +47,8 @@ jobs:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
           set -e
-          if [ -z "$SESSION" ]; then
-            echo "缺少 Secret: SESSION" >&2
-            exit 1
-          fi
           if [ ! -f config.json ]; then
-            cp config.example.json config.json
+            echo "缺少 config.json" >&2
+            exit 1
           fi
           python watch_api.py

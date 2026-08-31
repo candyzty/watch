@@ -12,23 +12,15 @@ python3 -m pip install -r requirements.txt
 python3 watch_api.py
 ```
 
-`config.json` 已 gitignore，勿提交。
+Cookie / Webhook 写在仓库内的 `config.json`（按你的要求一并提交）。  
+Actions 可直接读该文件；若配置了同名 Secrets，会覆盖文件中的值。
 
 ## 部署
 
-1. 推送到私有仓库 `candyzty/watch`。
-2. Settings → Secrets and variables → Actions 添加：
-
-| Secret | 说明 |
-|--------|------|
-| `SESSION` | Cookie SESSION |
-| `CSS_SESSION_ID` | cssSessionId |
-| `ROUTE` | route |
-| `HM_LVT` | 可选 |
-| `WEBHOOK_URL` | 企业微信 webhook 完整 URL |
-
-3. Actions 启用 `SME API Watch`，手动 Run workflow 验证。
+1. 推送到仓库 `candyzty/watch`。
+2. Actions 启用 `SME API Watch`，手动 Run workflow 验证。
+3. （可选）在 Secrets 里覆盖 SESSION / WEBHOOK_URL 等。
 
 ## 更新 Cookie
 
-浏览器重新登录后，更新上述 Secrets。
+浏览器重新登录后，改 `config.json` 再推送，或只改 GitHub Secrets。

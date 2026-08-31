@@ -1,0 +1,46 @@
+{
+  "poll_interval_sec": 1800,
+  "target_id": "c84d2623c41e4d9598dfd500bb4faaf5",
+  "watch_field": "returnReason",
+  "list_url": "https://sme-dj.miit.gov.cn/oa-single/enterprise/infoFill/fillList/getList",
+  "progress_url": "https://sme-dj.miit.gov.cn/oa-single/enterprise/infoFill/fillList/progress",
+  "cookies": {
+    "SESSION": "MDY4M2VlNzYtNThjZC00YzQxLWE2NmUtYjBlYmQ0NTJhMjJh",
+    "cssSessionId": "1a106fd8723d4f27bd749b7e9d363002",
+    "route": "1788090668.354.22623.210961",
+    "Hm_lvt_e903854cdc6e31f2546994cc9d8da1ab": "1779185009"
+  },
+  "list_body": {
+    "debtorEnterpriseName": "",
+    "debtorProvince": "",
+    "contractName": "",
+    "arrearsAmount": "",
+    "registrationNumber": "",
+    "createTime": "",
+    "operateStatus": "",
+    "pageNum": "",
+    "pageSize": 50,
+    "contractAmountStart": "",
+    "contractAmountEnd": "",
+    "lonaerEnterpriseName": "",
+    "debtorEnterpriseType": "",
+    "debtorIndustry": "",
+    "returnReasonCode": "",
+    "debtType": "",
+    "submitTimeStart": "",
+    "submitTimeEnd": "",
+    "complaintType": "",
+    "handlingSituation": "",
+    "isFileCenter": "",
+    "pageNo": 1,
+    "arrearsAmountStart": "",
+    "arrearsAmountEnd": ""
+  },
+  "progress_body": {
+    "registrationNumber": "",
+    "compliantId": "c84d2623c41e4d9598dfd500bb4faaf5"
+  },
+  "webhook_url": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=c9c37eb1-568b-4ed8-a918-6e9999c672e8",
+  "notify_every_run": true,
+  "notify_on_auth_error": true
+}
