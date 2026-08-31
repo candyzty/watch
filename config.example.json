@@ -1,0 +1,46 @@
+{
+  "poll_interval_sec": 1800,
+  "target_id": "c84d2623c41e4d9598dfd500bb4faaf5",
+  "watch_field": "returnReason",
+  "list_url": "https://sme-dj.miit.gov.cn/oa-single/enterprise/infoFill/fillList/getList",
+  "progress_url": "https://sme-dj.miit.gov.cn/oa-single/enterprise/infoFill/fillList/progress",
+  "cookies": {
+    "SESSION": "替换为浏览器 Cookie 中的 SESSION",
+    "cssSessionId": "替换为 cssSessionId",
+    "route": "替换为 route",
+    "Hm_lvt_e903854cdc6e31f2546994cc9d8da1ab": ""
+  },
+  "list_body": {
+    "debtorEnterpriseName": "",
+    "debtorProvince": "",
+    "contractName": "",
+    "arrearsAmount": "",
+    "registrationNumber": "",
+    "createTime": "",
+    "operateStatus": "",
+    "pageNum": "",
+    "pageSize": 50,
+    "contractAmountStart": "",
+    "contractAmountEnd": "",
+    "lonaerEnterpriseName": "",
+    "debtorEnterpriseType": "",
+    "debtorIndustry": "",
+    "returnReasonCode": "",
+    "debtType": "",
+    "submitTimeStart": "",
+    "submitTimeEnd": "",
+    "complaintType": "",
+    "handlingSituation": "",
+    "isFileCenter": "",
+    "pageNo": 1,
+    "arrearsAmountStart": "",
+    "arrearsAmountEnd": ""
+  },
+  "progress_body": {
+    "registrationNumber": "",
+    "compliantId": "c84d2623c41e4d9598dfd500bb4faaf5"
+  },
+  "webhook_url": "企业微信机器人 Webhook 完整 URL，可留空",
+  "notify_every_run": true,
+  "notify_on_auth_error": true
+}

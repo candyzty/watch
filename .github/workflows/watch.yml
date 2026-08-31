@@ -1,0 +1,56 @@
+name: SME API Watch
+
+on:
+  schedule:
+    # 每 30 分钟（UTC）。实际触发可能有数分钟延迟。
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Restore state cache
+        uses: actions/cache@v4
+        with:
+          path: data/state.json
+          key: sme-watch-state-${{ github.run_id }}
+          restore-keys: |
+            sme-watch-state-
+
+      - name: Ensure data dirs
+        run: mkdir -p data logs
+
+      - name: Run watcher
+        env:
+          SESSION: ${{ secrets.SESSION }}
+          CSS_SESSION_ID: ${{ secrets.CSS_SESSION_ID }}
+          ROUTE: ${{ secrets.ROUTE }}
+          HM_LVT: ${{ secrets.HM_LVT }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: |
+          set -e
+          if [ -z "$SESSION" ]; then
+            echo "缺少 Secret: SESSION" >&2
+            exit 1
+          fi
+          if [ ! -f config.json ]; then
+            cp config.example.json config.json
+          fi
+          python watch_api.py
