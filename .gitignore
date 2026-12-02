@@ -1,5 +1,6 @@
 data/
 logs/
+config.weain.local.json
 __pycache__/
 *.pyc
 .venv/

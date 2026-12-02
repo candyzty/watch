@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.apiwatch.weain-session</string>
+  <key>WorkingDirectory</key>
+  <string>/Users/tyz/tools/api-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/Users/tyz/tools/api-watch/keep_weain_session.py</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>600</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>/Users/tyz/tools/api-watch/logs/weain-session.launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/tyz/tools/api-watch/logs/weain-session.launchd.log</string>
+</dict>
+</plist>
