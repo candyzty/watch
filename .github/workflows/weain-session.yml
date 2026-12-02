@@ -1,10 +1,8 @@
 name: Weain Session Keepalive
 
 on:
-  # GitHub 自带 cron 常不准点，仅作备用。
-  # 主触发请用外部 cron 每 10 分钟调一次本 workflow 的 workflow_dispatch。
-  schedule:
-    - cron: "*/10 * * * *"
+  # GitHub 托管 runner 访问该站会被 openresty 直接 403，定时跑只会误报。
+  # 换到网站放行的网络后再加 schedule，或手动 workflow_dispatch。
   workflow_dispatch:
 
 permissions:

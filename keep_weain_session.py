@@ -170,10 +170,17 @@ def renew_once(config_path: Path = DEFAULT_CONFIG) -> int:
         logging.info("续期成功 HTTP=%s code=0", status)
         return 0
 
-    msg = (
-        "【采购网登录】unit_token 续期失败，请在浏览器重新登录后更新票据\n"
-        f"时间：{ts}\nHTTP：{status}"
-    )
+    if status == 403:
+        msg = (
+            "【采购网登录】续期被网关拒绝（HTTP 403）。票据未必失效，"
+            "当前出口 IP 打不开该站。\n"
+            f"时间：{ts}"
+        )
+    else:
+        msg = (
+            "【采购网登录】unit_token 续期失败，请在浏览器重新登录后更新票据\n"
+            f"时间：{ts}\nHTTP：{status}"
+        )
     logging.error("%s body=%s", msg, (text or "")[:300])
     send_wecom_text(webhook, msg)
     return 3
