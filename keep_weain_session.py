@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -98,6 +99,48 @@ def period_ok(status: int, data: Any) -> bool:
     return code == 0 or code == "0"
 
 
+def fetch_period(token: str) -> tuple[int, str]:
+    """用 curl 发请求。Python requests 的 TLS 指纹会被 openresty 直接 403。"""
+    url = f"{PERIOD_URL}?token={token}&_t={int(time.time() * 1000)}"
+    cmd = [
+        "curl",
+        "-sS",
+        "--http1.1",
+        "--max-time",
+        "30",
+        "-w",
+        "\n%{http_code}",
+        "-H",
+        "Accept: application/json, text/javascript, */*; q=0.01",
+        "-H",
+        "Accept-Language: zh-CN,zh;q=0.9",
+        "-H",
+        "Content-Type: application/json",
+        "-H",
+        f"Referer: {REFERER}",
+        "-H",
+        "User-Agent: " + HEADERS["User-Agent"],
+        "-H",
+        "X-Requested-With: XMLHttpRequest",
+        "-H",
+        "isEncrypt: isNotEncrypt",
+        "-H",
+        f"token: {token}",
+        "-b",
+        f"unit_token={token}",
+        url,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        err = (proc.stderr or "").replace(token, "***")
+        raise RuntimeError(err.strip() or f"curl exit {proc.returncode}")
+    payload, _, status_text = (proc.stdout or "").rpartition("\n")
+    status_text = status_text.strip()
+    if not status_text.isdigit():
+        raise RuntimeError("curl 未返回 HTTP 状态码")
+    return int(status_text), payload.replace(token, "***")
+
+
 def renew_once(config_path: Path = DEFAULT_CONFIG) -> int:
     setup_logging()
     try:
@@ -111,33 +154,27 @@ def renew_once(config_path: Path = DEFAULT_CONFIG) -> int:
     logging.info("开始续期 periodOfToken")
 
     try:
-        resp = requests.get(
-            PERIOD_URL,
-            params={"token": token, "_t": int(time.time() * 1000)},
-            headers={**HEADERS, "token": token},
-            cookies={"unit_token": token},
-            timeout=30,
-        )
-    except requests.RequestException as e:
-        msg = f"【采购网登录】续期请求失败\n时间：{ts}\n原因：{type(e).__name__}"
+        status, text = fetch_period(token)
+    except RuntimeError as e:
+        msg = f"【采购网登录】续期请求失败\n时间：{ts}\n原因：{e}"
         logging.error(msg)
         send_wecom_text(webhook, msg)
         return 3
 
     try:
-        data = resp.json()
+        data = json.loads(text)
     except ValueError:
         data = None
 
-    if period_ok(resp.status_code, data):
-        logging.info("续期成功 HTTP=%s code=0", resp.status_code)
+    if period_ok(status, data):
+        logging.info("续期成功 HTTP=%s code=0", status)
         return 0
 
     msg = (
         "【采购网登录】unit_token 续期失败，请在浏览器重新登录后更新票据\n"
-        f"时间：{ts}\nHTTP：{resp.status_code}"
+        f"时间：{ts}\nHTTP：{status}"
     )
-    logging.error("%s body=%s", msg, (resp.text or "")[:300])
+    logging.error("%s body=%s", msg, (text or "")[:300])
     send_wecom_text(webhook, msg)
     return 3
 
